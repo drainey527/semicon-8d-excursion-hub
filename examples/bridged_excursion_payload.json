@@ -1,0 +1,52 @@
+{
+  "excursion_alert_id": "ALT-20261208-182057",
+  "timestamp_utc": "2026-12-08T18:20:57Z",
+  "lot_id": "LOT-2026-W49-882",
+  "device": "CLIENT-CPU-REV-B2",
+  "tester_id": "ATE-HF-04",
+  "failing_test_module": "ATPG_AT_SPEED_SCAN_BURST_04",
+  "units_tested_per_site": 250,
+  "shmoo_observation": "Site_3 failing units exhibit +65 mV upward shift in V_min at 3.2 GHz; Sites 0-2 show nominal V_min envelope.",
+  "site_telemetry": [
+    {
+      "site": "Site_0",
+      "yield_pct": 98.8,
+      "cp": 2.18,
+      "cpk": 2.02,
+      "r_cont_mohm": 116.0,
+      "tj_c": 90.8,
+      "tj_slope_c_per_sec": 0.4,
+      "vdd_droop_pct": 3.1
+    },
+    {
+      "site": "Site_1",
+      "yield_pct": 98.4,
+      "cp": 2.14,
+      "cpk": 1.96,
+      "r_cont_mohm": 122.0,
+      "tj_c": 91.2,
+      "tj_slope_c_per_sec": 0.5,
+      "vdd_droop_pct": 3.3
+    },
+    {
+      "site": "Site_2",
+      "yield_pct": 98.6,
+      "cp": 2.11,
+      "cpk": 1.94,
+      "r_cont_mohm": 129.0,
+      "tj_c": 91.5,
+      "tj_slope_c_per_sec": 0.4,
+      "vdd_droop_pct": 3.4
+    },
+    {
+      "site": "Site_3",
+      "yield_pct": 84.2,
+      "cp": 2.08,
+      "cpk": 0.74,
+      "r_cont_mohm": 512.0,
+      "tj_c": 93.4,
+      "tj_slope_c_per_sec": 0.7,
+      "vdd_droop_pct": 6.8
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+# Hard Physical & Statistical Guardrails
+# Aligned with ate-telemetry-triage-agent, semicon-stdf-yield-analyzer, and edge-thermal-ewma-monitor
+
+metadata:
+  standard_version: "1.0"
+  scope: "Multi-Site ATE Burn-In / Sort / Final Test Excursion Triage"
+
+physical_hardware_guards:
+  contact_resistance_mohm:
+    nominal_min: 80.0
+    nominal_max: 150.0
+    warning_threshold: 350.0
+    critical_guard: 450.0          # >= 450 mOhm indicates pogo-pin wear / oxide buildup
+    unit: "mOhm"
+
+  junction_temperature_c:
+    nominal_max: 105.0
+    warning_threshold: 112.0
+    critical_guard: 118.0          # >= 118.0 degC triggers immediate thermal interlock
+    max_slope_c_per_sec: 4.5       # dT/dt >= 4.5 degC/s indicates TIM pump-out / chiller cavitation
+    unit: "degC"
+
+  transient_vdd_droop_pct:
+    nominal_max: 5.0
+    warning_threshold: 7.0
+    critical_guard: 8.5            # >= 8.5% droop indicates DIB decoupling / PDN degradation
+    unit: "percent"
+
+statistical_spc_guards:
+  process_capability:
+    target_cp_min: 1.67
+    target_cpk_min: 1.33
+    single_site_mean_drift_delta: 0.50  # (Cp - Cpk) >= 0.50 with Cp >= 1.67 => channel offset, not random noise
+
+  yield_excursion_rules:
+    baseline_lot_yield_min_pct: 97.5
+    single_site_drop_alert_pct: 3.0     # Trigger investigation if a site lags peers by >= 3.0%
+    lot_hold_multi_site_count: 2        # Only halt entire lot if >= 2 independent sites fail simultaneously
+
+preventive_maintenance_limits:
+  socket_pogo_pin_max_insertions: 150000
+  socket_clean_interval_days: 30

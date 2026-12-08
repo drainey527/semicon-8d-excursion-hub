@@ -1,0 +1,49 @@
+{
+  "ledger_version": "1.0",
+  "testers": {
+    "ATE-HF-04": {
+      "location": "Hillsboro Sort/Test Floor - Bay 12",
+      "dib_serial": "DIB-REV4-0912",
+      "sites": {
+        "Site_0": {
+          "last_pm_clean_date": "2026-11-22",
+          "days_since_clean": 11,
+          "insertions_since_clean": 41200,
+          "status": "HEALTHY",
+          "recent_notes": "Nominal 4-wire Kelvin verification (112 mOhm) after clean."
+        },
+        "Site_1": {
+          "last_pm_clean_date": "2026-11-22",
+          "days_since_clean": 11,
+          "insertions_since_clean": 41180,
+          "status": "HEALTHY",
+          "recent_notes": "Nominal 4-wire Kelvin verification (118 mOhm) after clean."
+        },
+        "Site_2": {
+          "last_pm_clean_date": "2026-11-22",
+          "days_since_clean": 11,
+          "insertions_since_clean": 41210,
+          "status": "HEALTHY",
+          "recent_notes": "Nominal 4-wire Kelvin verification (124 mOhm) after clean."
+        },
+        "Site_3": {
+          "last_pm_clean_date": "2026-10-22",
+          "days_since_clean": 42,
+          "insertions_since_clean": 148500,
+          "status": "WATCH_PM_OVERDUE",
+          "recent_notes": "PM clean skipped during Nov 22 window due to rush lot. Minor R_cont warning (365 mOhm) logged on LOT-2026-W48-741 (2026-11-30) and deferred to next scheduled maintenance."
+        }
+      }
+    }
+  },
+  "past_excursions": [
+    {
+      "excursion_id": "EXC-2026-1130-01",
+      "date": "2026-11-30",
+      "tester_id": "ATE-HF-04",
+      "site": "Site_3",
+      "lot_id": "LOT-2026-W48-741",
+      "summary": "R_cont reached 365 mOhm (warning threshold 350 mOhm); yield remained 97.9% so site was left online pending PM."
+    }
+  ]
+}
